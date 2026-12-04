@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How Elliptic Curve Cryptography Works — an interactive course</title>
+  <meta name="description" content="Learn ECC by doing: draw a curve, add points, multiply by a secret, try to solve the discrete log, then run ECDH and ECDSA on P-256 and cross-check with WebCrypto." />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta property="og:title" content="How Elliptic Curve Cryptography Works — an interactive course" />
+  <meta property="og:description" content="Explore elliptic curves, ECDH key exchange and ECDSA signatures in your browser. No install, no backend." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f17'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' text-anchor='middle' fill='%236ea8ff'%3EECC%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <noscript><p class="noscript">This course is interactive and needs JavaScript to run.</p></noscript>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="#top"><span class="logo">G</span> ECC<small data-i18n="brand.sub"></small></a>
+      <nav data-i18n-aria="side.nav"><ol id="toc"></ol></nav>
+      <div class="sideprogress">
+        <label class="langpick"><span data-i18n="lang.label"></span>
+          <select id="lang"></select>
+        </label>
+        <div id="progressbar"><i></i></div>
+        <span id="progresstext"></span>
+        <button id="resetprogress" class="linkbtn" type="button" data-i18n="side.reset"></button>
+      </div>
+    </aside>
+
+    <main id="top">
+      <header class="hero">
+        <p class="eyebrow" data-i18n="hero.eyebrow"></p>
+        <h1 data-i18n="hero.title"></h1>
+        <p class="lead" data-i18n="hero.lead"></p>
+        <ol class="pipeline" data-i18n-aria="pipe.aria">
+          <li><a href="#l1" data-i18n="pipe.1"></a></li>
+          <li><a href="#l2" data-i18n="pipe.2"></a></li>
+          <li><a href="#l4" data-i18n="pipe.3"></a></li>
+          <li><a href="#l5" data-i18n="pipe.4"></a></li>
+          <li><a href="#l7" data-i18n="pipe.5"></a></li>
+          <li class="out"><a href="#l8" data-i18n="pipe.6"></a></li>
+        </ol>
+      </header>
+
+      <!-- ===== Lesson 1 ===== -->
+      <section class="lesson" id="l1">
+        <p class="kicker" data-i18n="lesson.kicker" data-n="1"></p>
+        <h2 data-i18n="l1.title"></h2>
+        <p data-i18n="l1.p1"></p>
+        <p data-i18n="l1.p2"></p>
+        <div class="widget" data-widget="curve"></div>
+        <p class="after" data-i18n="l1.after"></p>
+        <div class="quiz" data-quiz></div>
+      </section>
+
+      <!-- ===== Lesson 2 ===== -->
+      <section class="lesson" id="l2">
+        <p class="kicker" data-i18n="lesson.kicker" data-n="2"></p>
+        <h2 data-i18n="l2.title"></h2>
+        <p data-i18n="l2.p1"></p>
+        <p data-i18n="l2.p2"></p>
+        <div class="widget" data-widget="field"></div>
+        <p class="after" data-i18n="l2.after"></p>
+        <div class="quiz" data-quiz></div>
+      </section>
+
+      <!-- ===== Lesson 3 ===== -->
+      <section class="lesson" id="l3">
+        <p class="kicker" data-i18n="lesson.kicker" data-n="3"></p>
+        <h2 data-i18n="l3.title"></h2>
+        <p data-i18n="l3.p1"></p>
+        <p data-i18n="l3.p2"></p>
+        <div class="widget" data-widget="chord"></div>
+        <p class="after" data-i18n="l3.after"></p>
+        <div class="quiz" data-quiz></div>
+      </section>
+
+      <!-- ===== Lesson 4 ===== -->
+      <section class="lesson" id="l4">
+        <p class="kicker" data-i18n="lesson.kicker" data-n="4"></p>
+        <h2 data-i18n="l4.title"></h2>
+        <p data-i18n="l4.p1"></p>
+        <p data-i18n="l4.p2"></p>
+        <div class="widget" data-widget="addition"></div>
+        <p class="after" data-i18n="l4.after"></p>
+        <div class="quiz" data-quiz></div>
+      </section>
+
+      <!-- ===== Lesson 5 ===== -->
+      <section class="lesson" id="l5">
+        <p class="kicker" data-i18n="lesson.kicker" data-n="5"></p>
+        <h2 data-i18n="l5.title"></h2>
+        <p data-i18n="l5.p1"></p>
+        <p data-i18n="l5.p2"></p>
+        <div class="widget" data-widget="scalar"></div>
+        <p class="after" data-i18n="l5.after"></p>
+        <div class="quiz" data-quiz></div>
+      </section>
+
+      <!-- ===== Lesson 6 ===== -->
+      <section class="lesson" id="l6">
+        <p class="kicker" data-i18n="lesson.kicker" data-n="6"></p>
+        <h2 data-i18n="l6.title"></h2>
+        <p data-i18n="l6.p1"></p>
+        <p data-i18n="l6.p2"></p>
+        <div class="widget" data-widget="dlog"></div>
+        <p class="after" data-i18n="l6.after"></p>
+        <div class="quiz" data-quiz></div>
+      </section>
+
+      <!-- ===== Lesson 7 ===== -->
+      <section class="lesson" id="l7">
+        <p class="kicker" data-i18n="lesson.kicker" data-n="7"></p>
+        <h2 data-i18n="l7.title"></h2>
+        <p data-i18n="l7.p1"></p>
+        <p data-i18n="l7.p2"></p>
+        <div class="widget" data-widget="ecdh"></div>
+        <p class="after" data-i18n="l7.after"></p>
+        <div class="quiz" data-quiz></div>
+      </section>
+
+      <!-- ===== Lesson 8 ===== -->
+      <section class="lesson" id="l8">
+        <p class="kicker" data-i18n="lesson.kicker" data-n="8"></p>
+        <h2 data-i18n="l8.title"></h2>
+        <p data-i18n="l8.p1"></p>
+        <p data-i18n="l8.p2"></p>
+        <div class="widget" data-widget="ecdsa"></div>
+        <h3 data-i18n="l8.h1"></h3>
+        <p data-i18n="l8.p3"></p>
+        <div class="widget" data-widget="nonce"></div>
+        <p class="after" data-i18n="l8.after"></p>
+        <pre class="code" translate="no"><code>ecdh(a, B):  return (a·B).x          # both sides get the same value
+
+sign(z, d):
+  k = random in [1, n-1]               # fresh every single time!
+  R = k·G;  r = R.x mod n
+  s = k^-1 · (z + r·d) mod n
+  return (r, s)
+
+verify(z, (r, s), Q):
+  w = s^-1;  u1 = z·w;  u2 = r·w
+  X = u1·G + u2·Q
+  return X.x mod n == r</code></pre>
+        <h3 data-i18n="l8.h2"></h3>
+        <ul>
+          <li data-i18n="l8.n1"></li>
+          <li data-i18n="l8.n2"></li>
+          <li data-i18n="l8.n3"></li>
+        </ul>
+        <div class="quiz" data-quiz></div>
+        <div id="congrats" class="congrats" data-i18n="cg.text" hidden></div>
+      </section>
+
+      <footer class="footer">
+        <p data-i18n="footer.text"></p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
