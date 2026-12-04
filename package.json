@@ -1,0 +1,13 @@
+{
+  "name": "ecc-interactive",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An interactive, zero-dependency course that shows how elliptic curve cryptography works, from points on a curve to ECDH and ECDSA.",
+  "scripts": {
+    "dev": "npx --yes serve public -l 8080",
+    "test": "node --test tests/*.test.mjs",
+    "cf:dev": "npx --yes wrangler dev",
+    "deploy": "npx --yes wrangler deploy"
+  }
+}

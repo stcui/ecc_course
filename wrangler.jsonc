@@ -1,0 +1,9 @@
+{
+  // Static site served by Cloudflare Workers Static Assets (works on Pages too).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ecc-interactive",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
