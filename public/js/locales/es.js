@@ -10,6 +10,7 @@ export default {
   'side.nav': 'Lecciones',
   'side.progress': '{done} / {total} lecciones completadas',
   'side.reset': 'reiniciar progreso',
+  'side.github': 'Código en GitHub',
   'side.confirm': '¿Borrar tu progreso en los cuestionarios?',
   'lang.label': 'Idioma',
   'footer.text': 'Todo se ejecuta localmente en tu navegador: no se envía ningún dato a ningún sitio. La aritmética de curvas está escrita para que sea clara, no para ser rápida ni resistente a ataques de canal lateral; en software real usa una biblioteca contrastada.',

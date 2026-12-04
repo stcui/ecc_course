@@ -11,6 +11,7 @@ export default {
   'side.nav': 'Lessons',
   'side.progress': '{done} / {total} lessons complete',
   'side.reset': 'reset progress',
+  'side.github': 'Source on GitHub',
   'side.confirm': 'Clear your quiz progress?',
   'lang.label': 'Language',
   'footer.text': 'Everything runs locally in your browser — no data is sent anywhere. The curve arithmetic is written for clarity, not for speed or side-channel safety; use a vetted library in real software.',

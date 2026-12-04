@@ -10,6 +10,7 @@ export default {
   'side.nav': '课程',
   'side.progress': '已完成 {done} / {total} 课',
   'side.reset': '重置进度',
+  'side.github': 'GitHub 上的源代码',
   'side.confirm': '要清除你的测验进度吗？',
   'lang.label': '语言',
   'footer.text': '所有运算都在你的浏览器本地运行，不会向任何地方发送数据。曲线运算的代码以清晰易懂为目标，并未追求速度或抵御旁路攻击；在真实的软件中请使用经过审查的密码库。',
