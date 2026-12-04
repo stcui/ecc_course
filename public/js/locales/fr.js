@@ -13,6 +13,7 @@ export default {
   'side.confirm': 'Effacer votre progression aux quiz ?',
   'lang.label': 'Langue',
   'footer.text': 'Tout s’exécute localement dans votre navigateur — aucune donnée n’est envoyée nulle part. L’arithmétique des courbes est écrite pour la clarté, pas pour la vitesse ni la résistance aux attaques par canaux auxiliaires ; utilisez une bibliothèque éprouvée dans un vrai logiciel.',
+  'footer.source': 'Source sur GitHub',
 
   // ---- hero ---------------------------------------------------------------
   'hero.eyebrow': 'Un cours interactif',
