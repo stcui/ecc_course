@@ -2,6 +2,8 @@
 
 Eight short lessons that let you *do* elliptic-curve cryptography instead of reading about it. Everything runs in the browser with real arithmetic (BigInt), no build step and no runtime dependencies. Same stack and structure as the RSA and SHA-256 courses.
 
+Live: https://ecc-course.stcui.workers.dev/
+
 | # | Lesson | Widget |
 |---|--------|--------|
 | 1 | A curve with a secret symmetry | real-number curve, `a`/`b` sliders, singular curves |
